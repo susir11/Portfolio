@@ -44,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             </a>
             <button
               onClick={onOpenResume}
-              className="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline"
+              className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
             >
               Resume PDF
             </button>

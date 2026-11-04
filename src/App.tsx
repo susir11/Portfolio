@@ -14,7 +14,7 @@ export default function App() {
       const saved = localStorage.getItem('theme');
       if (saved) return saved === 'dark';
     }
-    return true; // Default to dark for sleek fintech aesthetic
+    return false; // Default to the bright, polished sky-blue & cobalt dashboard aesthetic requested
   });
 
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
@@ -35,7 +35,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors selection:bg-emerald-500/20 selection:text-emerald-500">
+    <div className="min-h-screen bg-[#EDF3FF] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 transition-colors selection:bg-blue-500/20 selection:text-blue-600">
       {/* Navigation Top Bar */}
       <Navbar
         darkMode={darkMode}
