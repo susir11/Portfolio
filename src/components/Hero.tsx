@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import {
   Activity,
   ArrowUpRight,
@@ -22,7 +22,6 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
-  // Production simulator state
   const [isSimulatingOutage, setIsSimulatingOutage] = useState(false);
   const [circuitState, setCircuitState] = useState<'CLOSED' | 'OPEN' | 'HALF_OPEN'>('CLOSED');
   const [tps, setTps] = useState(148);
@@ -35,7 +34,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     'INFO [LedgerService] IdempotencyKey #e83a9 locked; balance debited safely'
   ]);
 
-  // Subtle real-time heartbeat effect for TPS & latency
   useEffect(() => {
     const interval = setInterval(() => {
       if (!isSimulatingOutage) {
@@ -47,10 +45,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     return () => clearInterval(interval);
   }, [isSimulatingOutage]);
 
-  // Trigger simulated outage handler
   const handleToggleSimulation = () => {
     if (!isSimulatingOutage) {
-      // Trigger outage
       setIsSimulatingOutage(true);
       setCircuitState('OPEN');
       setLatency(3850);
@@ -63,7 +59,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
         ...prev.slice(0, 2)
       ]);
     } else {
-      // Recover to Half-open then Closed
       setCircuitState('HALF_OPEN');
       setLatency(120);
       setErrorRate(3.2);
@@ -84,13 +79,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
   return (
     <section id="overview" className="relative pt-10 pb-16 md:pt-16 md:pb-24 overflow-hidden">
-      {/* Background glow & subtle technical grid */}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Split Screen Hero (§2.B) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
-          {/* Left Column: Typographic Hierarchy with Framer Motion */}
+          {/* Left Column */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -98,26 +91,22 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             className="lg:col-span-7 flex flex-col justify-between"
           >
             <div>
-              {/* Unboxed Kicker metadata with royal blue accent */}
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-4">
-                <span>IT Operations</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-4">
+                <span>IT Operations &amp; Production Support</span>
                 <span aria-hidden="true">·</span>
-                <span>Digital Payments</span>
+                <span>AI Trainer &amp; Technical Evaluator</span>
                 <span aria-hidden="true">·</span>
-                <span>FinTech Reliability</span>
+                <span>FinTech Systems</span>
               </div>
 
-              {/* Main Headline */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight leading-[1.12] mb-5 font-display text-balance">
-                Engineering high-availability payment rails & production reliability.
+                Engineering high-availability payment rails, production reliability &amp; AI evaluation.
               </h1>
 
-              {/* Lead Copy */}
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-6">
-                I am an IT Operations professional with nearly 2 years supporting live fintech payment systems at licensed money-transfer operators. I coordinate cross-functionally between engineering, vendors, and compliance to maintain 99.9% uptime, diagnose production incidents end to end, and build resilient microservices architectures.
+                {personalInfo.summary}
               </p>
 
-              {/* Unboxed contact/location metadata line */}
               <div className="flex flex-wrap items-center gap-y-2 gap-x-4 text-xs text-slate-500 dark:text-slate-400 mb-8">
                 <span className="flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-blue-500" />
@@ -136,7 +125,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
             </div>
 
-            {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="#architecture"
@@ -145,7 +133,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <Layers className="w-4 h-4" />
                 <span>Explore Architecture</span>
               </a>
-
               <button
                 onClick={onOpenResume}
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-blue-50/70 dark:hover:bg-slate-800 border border-blue-100 dark:border-slate-800 rounded-xl shadow-sm transition-colors"
@@ -153,7 +140,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <FileText className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span>View Resume (PDF)</span>
               </button>
-
               <a
                 href="#contact"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white transition-colors"
@@ -164,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
           </motion.div>
 
-          {/* Right Column: Live Production & Observability Console (iPadOS Clean Light Dashboard Style) */}
+          {/* Right Column: Live Production & Observability Console */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -172,7 +158,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             className="lg:col-span-5 flex flex-col"
           >
             <div className="h-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-blue-100/90 dark:border-slate-800 rounded-3xl shadow-xl shadow-blue-500/8 overflow-hidden flex flex-col justify-between">
-              {/* Header Bar */}
               <div className="px-5 py-3.5 bg-[#F1F6FF] dark:bg-slate-950/70 border-b border-blue-100/70 dark:border-slate-800 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Activity className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -186,9 +171,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 </div>
               </div>
 
-              {/* Main Metrics Deck */}
               <div className="p-5 space-y-4">
-                {/* Metric Readouts */}
                 <div className="grid grid-cols-3 gap-2.5 text-center">
                   <div className="p-3 rounded-2xl bg-[#F6F9FF] dark:bg-slate-950/60 border border-blue-100/80 dark:border-slate-800/80">
                     <div className="text-[10px] uppercase font-mono font-bold text-slate-500">Throughput</div>
@@ -196,14 +179,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       {tps} <span className="text-xs font-normal text-slate-500">tx/s</span>
                     </div>
                   </div>
-
                   <div className="p-3 rounded-2xl bg-[#F6F9FF] dark:bg-slate-950/60 border border-blue-100/80 dark:border-slate-800/80">
                     <div className="text-[10px] uppercase font-mono font-bold text-slate-500">P99 Latency</div>
                     <div className={`text-base sm:text-lg font-bold font-mono tabular-nums ${latency > 500 ? 'text-amber-500 font-extrabold' : 'text-slate-800 dark:text-slate-200'}`}>
                       {latency} <span className="text-xs font-normal text-slate-500">ms</span>
                     </div>
                   </div>
-
                   <div className="p-3 rounded-2xl bg-[#F6F9FF] dark:bg-slate-950/60 border border-blue-100/80 dark:border-slate-800/80">
                     <div className="text-[10px] uppercase font-mono font-bold text-slate-500">Error Rate</div>
                     <div className={`text-base sm:text-lg font-bold font-mono tabular-nums ${errorRate > 5 ? 'text-rose-600' : 'text-emerald-600 dark:text-emerald-400'}`}>
@@ -212,7 +193,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
                 </div>
 
-                {/* Circuit Breaker & Health Status Cards */}
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#F8FAFF] dark:bg-slate-950/50 border border-blue-100/70 dark:border-slate-800 text-xs">
                     <div className="flex items-center gap-2">
@@ -247,7 +227,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
                 </div>
 
-                {/* Live Diagnostic Event Stream */}
                 <div>
                   <div className="text-[10px] uppercase tracking-wider font-mono font-bold text-slate-500 mb-1.5">
                     Recent Incident & Event Stream
@@ -271,7 +250,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 </div>
               </div>
 
-              {/* Interactive Simulation Trigger */}
               <div className="p-4 bg-[#F1F6FF] dark:bg-slate-950/80 border-t border-blue-100/80 dark:border-slate-800 flex items-center justify-between gap-3">
                 <span className="text-xs text-slate-600 dark:text-slate-400 font-medium">
                   {isSimulatingOutage ? 'Outage active. Breaker opened.' : 'Test fault-tolerance in action:'}
@@ -301,7 +279,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           </motion.div>
         </div>
 
-        {/* 4-Card Proof & Quantitative Strip (Matching top row card aesthetic of reference image) */}
+        {/* 4-Card Proof & Quantitative Strip */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -310,7 +288,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           className="mt-14"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {/* Card 1: 99.9% SLA (Clean White + Blue Sparkline style) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -335,7 +312,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
             </motion.div>
 
-            {/* Card 2: <150ms Latency (Clean White + Coral Alert style) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -344,7 +320,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               className="bg-white dark:bg-slate-900 border border-blue-100/80 dark:border-slate-800 rounded-2xl p-5 shadow-sm shadow-blue-500/5 relative overflow-hidden"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Edge Gateway</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-400">Production Support</span>
                 <span className="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-500 dark:text-rose-400">
                   <Zap className="w-4 h-4" />
                 </span>
@@ -360,7 +336,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
             </motion.div>
 
-            {/* Card 3: 2+ Years (Signature Canary Yellow card matching reference image) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -385,7 +360,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               </div>
             </motion.div>
 
-            {/* Card 4: 100% Audit (Signature Deep Cobalt Blue card matching reference image) */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -394,7 +368,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               className="bg-gradient-to-br from-[#1E40AF] via-[#1D4ED8] to-[#2563EB] text-white rounded-2xl p-5 shadow-lg shadow-blue-600/25 relative overflow-hidden"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-blue-100">Zero Discrepancy</span>
+                <span className="text-xs font-bold text-blue-100">Modern Ops</span>
                 <span className="p-1.5 rounded-lg bg-blue-500/30 text-white">
                   <CheckCircle className="w-4 h-4" />
                 </span>
@@ -411,14 +385,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </motion.div>
           </div>
 
-          {/* Signature Cobalt Highlight Banner (Matching the bottom "AI Summary" banner from reference image) */}
           <div className="mt-6 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 text-white rounded-2xl p-4 sm:p-5 shadow-lg shadow-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start sm:items-center gap-3">
               <span className="px-2.5 py-1 rounded-lg bg-[#FDE047] text-slate-950 text-xs font-extrabold uppercase tracking-wide shrink-0 shadow-sm">
                 Active Operations
               </span>
               <p className="text-xs sm:text-sm text-blue-50 font-medium">
-                Live L1/L2 production support, SLA tracking in Grafana, and structural microservices hardening with Spring Cloud & Resilience4j.
+                Live L1/L2 production support, Grafana SLA monitoring, Microsoft 365 &amp; IT asset administration, AI-driven workflow automation, and SxS AI/LLM evaluation.
               </p>
             </div>
             <a

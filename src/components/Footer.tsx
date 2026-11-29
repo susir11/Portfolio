@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, FileText } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 interface FooterProps {
@@ -15,17 +15,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Brand info */}
           <div className="text-center md:text-left">
             <div className="text-sm font-bold text-slate-900 dark:text-slate-100 font-display">
               {personalInfo.name}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Operations Officer · Digital Payments & FinTech Systems
+              IT Operations &amp; Production Support · Digital Payments &amp; FinTech Systems
             </p>
           </div>
 
-          {/* Quick Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400">
             <a href="#overview" className="hover:text-slate-900 dark:hover:text-white transition-colors">
               Overview
@@ -50,7 +48,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
             </button>
           </div>
 
-          {/* Back to top & copyright */}
           <div className="flex items-center gap-4 text-xs text-slate-400">
             <span>© {new Date().getFullYear()} {personalInfo.name}</span>
             <button

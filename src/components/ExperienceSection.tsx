@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Briefcase, ChevronDown, ChevronUp, Terminal, Shield, Check, Calendar, MapPin } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ChevronDown, ChevronUp, Terminal, Shield, Check, Calendar, MapPin } from 'lucide-react';
 import { experienceData } from '../data/portfolioData';
 
 export const ExperienceSection: React.FC = () => {
-  const [expandedPlaybookId, setExpandedPlaybookId] = useState<string | null>('isend-money-transfer');
+  const [expandedPlaybookId, setExpandedPlaybookId] = useState<string | null>(null);
 
   const togglePlaybook = (id: string) => {
     setExpandedPlaybookId((prev) => (prev === id ? null : id));
@@ -13,39 +13,36 @@ export const ExperienceSection: React.FC = () => {
   return (
     <section id="experience" className="py-16 md:py-24 bg-[#EAF2FF]/70 dark:bg-[#070D1F]/70 border-y border-blue-100/80 dark:border-blue-950/80 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Framer Motion */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl mb-12"
         >
           <div className="text-xs font-bold tracking-wider text-blue-600 dark:text-blue-400 uppercase mb-2">
             Career Timeline · Field Experience
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-display mb-4">
-            Production IT operations & digital payment systems.
+            Production IT operations, digital payments & AI evaluation.
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-            Directly supporting live payment rails, maintaining 99.9% uptime against strict SLAs, investigating complex transaction failures, and bridging the gap between engineering, compliance, and merchant partners.
+            Supporting live payment rails, maintaining 99.9% uptime against strict SLAs, investigating transaction failures, administering IT assets & Microsoft 365, and driving AI evaluation and process automation.
           </p>
         </motion.div>
 
-        {/* Timeline Stack with Framer Motion Stagger */}
         <div className="space-y-6">
           {experienceData.map((item, index) => {
             const isExpanded = expandedPlaybookId === item.id;
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 1, y: 0 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{ duration: 0.45, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 className="bg-white dark:bg-slate-900 border border-blue-100/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 transition-all hover:border-blue-200 dark:hover:border-slate-700 shadow-sm shadow-blue-500/5"
               >
-                {/* Header Row */}
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-blue-50 dark:border-slate-800">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
@@ -70,7 +67,6 @@ export const ExperienceSection: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Key Bullet Highlights */}
                 <div className="mt-5 space-y-3">
                   {item.highlights.map((highlight, hIndex) => (
                     <div key={hIndex} className="flex items-start gap-3">
@@ -82,7 +78,6 @@ export const ExperienceSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Unboxed Skills List (Anti-slop: clean text with dividers) */}
                 <div className="mt-6 pt-5 border-t border-blue-50 dark:border-slate-800/80 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-slate-500 dark:text-slate-400">
                   <span className="font-semibold text-slate-700 dark:text-slate-300">Competencies:</span>
                   {item.skills.map((skill, sIdx) => (
@@ -93,7 +88,6 @@ export const ExperienceSection: React.FC = () => {
                   ))}
                 </div>
 
-                {/* Interactive Operations Runbook / Playbook Expansion with AnimatePresence */}
                 {item.playbook && (
                   <div className="mt-5 pt-4 border-t border-dashed border-blue-100 dark:border-slate-800">
                     <button
@@ -123,7 +117,6 @@ export const ExperienceSection: React.FC = () => {
                                 {item.playbook.monitoringTools.join(' · ')}
                               </p>
                             </div>
-
                             <div>
                               <div className="font-mono font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                                 <Shield className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -133,7 +126,6 @@ export const ExperienceSection: React.FC = () => {
                                 {item.playbook.incidentProtocol}
                               </p>
                             </div>
-
                             <div>
                               <div className="font-mono font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                                 <Check className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />

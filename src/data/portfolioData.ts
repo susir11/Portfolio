@@ -2,23 +2,23 @@ import { ExperienceItem, ProjectItem, RcaCase, SkillCategory, EducationItem } fr
 
 export const personalInfo = {
   name: 'Susir Paudel',
-  title: 'Operations Officer | Digital Payments & Service Support',
-  subtitle: 'IT Operations professional specializing in high-availability FinTech payment systems, Spring Boot microservices, Grafana observability, and production reliability.',
+  title: 'IT Operations & Production Support',
+  subtitle: 'IT Operations and Support professional with nearly 2 years of production support for live fintech payment systems, Grafana monitoring, Microsoft 365 & network troubleshooting, and AI-driven process automation.',
   location: 'Kathmandu, Nepal',
   phone: '+977-9867016943',
   email: 'susir.poudel91@gmail.com',
   secondaryEmail: 'susir.codes@gmail.com',
   linkedIn: 'https://www.linkedin.com/in/susir11',
   github: 'https://github.com/susir11',
-  resumePdfUrl: '/assets/aistudio/Resume_-_Susir_Paudel_10d99144.pdf',
-  summary: `IT Operations professional with nearly 2 years supporting live fintech payment systems, including production support, incident and root-cause analysis at a licensed money-transfer operator. Coordinates directly with engineering team, business, vendors, and compliance team to onboard new payment services, feature enhancement, verify transaction limits and rule enforcement, and keep production systems within SLA. Comfortable working with APIs, logs, and dashboards to diagnose payment and service issues end to end.`,
+  resumePdfUrl: '/assets/aistudio/Resume_-_Susir_Paudel_-_Emirates_c410bb70.pdf',
+  summary: `IT Operations and Support professional with nearly 2 years of production support for live fintech payment systems at a licensed money-transfer operator, restoring service within SLA through incident analysis, root cause analysis, and monitoring in Grafana. Troubleshoots issues across application, API, database, and network layers, supports Microsoft 365 users, and maintains records of company systems and IT assets. Coordinates with engineering, vendors, compliance, and business teams during incidents, releases, and rollouts, and drives AI-based automation of routine operational processes.`,
 };
 
 export const keyMetrics = [
-  { value: '99.9%', label: 'SLA Uptime Maintained', subtext: 'Target compliance in Grafana' },
-  { value: '< 150ms', label: 'P99 Gateway Latency', subtext: 'High-throughput payment rails' },
-  { value: '2+ Years', label: 'FinTech Production Ops', subtext: 'Live money-transfer operator' },
-  { value: '100%', label: 'Audit & Reconciliation', subtext: 'Zero unhandled discrepancy' },
+  { value: '99.9%', label: 'SLA Uptime Maintained', subtext: 'Live Grafana transaction monitoring' },
+  { value: 'L1 / L2', label: 'Full-Stack Triage', subtext: 'Application, API, DB & network layers' },
+  { value: '~2 Years', label: 'FinTech Production Ops', subtext: 'Licensed money-transfer operator' },
+  { value: 'AI & LLM', label: 'Trainer, Evaluator & Ops', subtext: 'SxS rubric QA & workflow automation' },
 ];
 
 export const experienceData: ExperienceItem[] = [
@@ -28,18 +28,65 @@ export const experienceData: ExperienceItem[] = [
     company: 'iSend Money Transfer',
     location: 'Kathmandu, Nepal',
     period: 'Jan 2026 – Present',
-    tagline: 'Fintech Solutions, Internal Transfer & Remittance Infrastructure',
+    tagline: 'Fintech Solutions, Internal Transfer',
     highlights: [
       'Provide tier-1 and tier-2 production support for live digital payment systems, monitoring transaction processing in Grafana and maintaining 99.9% uptime against SLA targets.',
       'Lead root cause analysis on transaction failures alongside engineering to close out backend defects, and support UAT for new features by tracking defects and monitoring stability after each release.',
       'Work with compliance to assess process-level risk and confirm secure handling of financial data, and support the accounts team on reconciliation tracking and operational reporting.',
-      'Support onboarding and integration of new payment services and partners, contribute to system/feature enhancement planning and UI/UX input, and act as the operational point of contact between IT, vendors, and business teams during incidents, releases, and rollouts.'
+      'Support onboarding and integration of new payment services and partners, contribute to system/feature enhancement planning and UI/UX input, and act as the operational point of contact between IT, vendors, and business teams during incidents, releases, and rollouts.',
+      'Maintain records of company systems and IT assets, keeping configuration and asset details current and accurate.',
+      'Troubleshoot network connectivity and Microsoft 365 issues for internal users, restoring access and minimizing disruption to daily operations.',
+      'Plan and implement AI-driven automation of operational processes within iSend’s systems, identifying manual workflows suited to automation and coordinating with engineering on design and rollout.'
     ],
-    skills: ['Grafana', 'Production Support (L1/L2)', 'Root Cause Analysis', 'SLA Management', 'UAT Testing', 'Financial Reconciliation', 'Vendor Coordination'],
+    skills: [
+      'Grafana',
+      'Production Support (L1/L2)',
+      'Root Cause Analysis',
+      'SLA Management',
+      'UAT & Release Support',
+      'IT Assets & Configuration Records',
+      'Microsoft 365 & Network Support',
+      'AI-Driven Process Automation',
+      'Financial Reconciliation'
+    ],
     playbook: {
-      monitoringTools: ['Grafana Live Dashboards', 'Prometheus Metrics', 'Payment API Logs', 'Postman Automated Monitors'],
-      incidentProtocol: 'Sev-1/Sev-2 incident triage, engineer paging, automated corridor failover, partner notification, and post-incident RCA report publication within 24 hours.',
-      complianceScope: 'Anti-Money Laundering (AML) transaction limit validations, idempotency enforcement, and PCI-aligned data isolation.'
+      monitoringTools: [
+        'Grafana Live Dashboards',
+        'API & Database Transaction Logs',
+        'Postman API Validation',
+        'Microsoft 365 & Network Diagnostics'
+      ],
+      incidentProtocol: 'Tier-1/Tier-2 troubleshooting across application, API, database, and network layers; operational point of contact across IT, vendors, and business teams during incidents, releases, and rollouts.',
+      complianceScope: 'Process-level risk assessment with compliance, secure handling of financial data, reconciliation tracking, IT asset configuration governance, and AI workflow automation rollout.'
+    }
+  },
+  {
+    id: 'invisible-technologies',
+    role: 'AI Trainer & Technical Evaluator (Contract)',
+    company: 'Invisible Technologies, Inc.',
+    location: 'Meridial Marketplace | Remote',
+    period: 'Oct 2026 – Present',
+    tagline: 'Meridial Marketplace · Side-by-Side (SxS) AI Evaluation & Rubric QA',
+    highlights: [
+      'Conducted structured side-by-side (SxS) evaluations of AI responses against rubrics covering accuracy, completeness, instruction adherence, clarity, and safety.',
+      'Documented evidence-backed justifications and root-cause observations for response flaws, edge cases, and specification gaps across multi-turn prompts.',
+      'Maintained strict rubric compliance, accurate time logging, and consistent quality standards across task workflows.'
+    ],
+    skills: [
+      'AI/LLM Response Evaluation',
+      'Side-by-Side (SxS) Analysis',
+      'Rubric-Based Quality Assessment',
+      'Root-Cause Observations',
+      'Multi-Turn Prompt Auditing'
+    ],
+    playbook: {
+      monitoringTools: [
+        'Meridial Marketplace Evaluation Platform',
+        'Multi-Turn Prompt Rubrics',
+        'Quality Calibration Checklists'
+      ],
+      incidentProtocol: 'Systematic edge-case isolation, specification gap reporting, and evidence-backed root-cause documentation for AI response flaws.',
+      complianceScope: 'Strict adherence to accuracy, completeness, instruction compliance, clarity, safety rubrics, and accurate time logging.'
     }
   },
   {
@@ -48,17 +95,24 @@ export const experienceData: ExperienceItem[] = [
     company: 'PaaSPay (Fintech Solutions)',
     location: 'Kathmandu, Nepal',
     period: 'Nov 2024 – Jan 2026',
-    tagline: 'Day-to-day operations and merchant settlement for digital payment infrastructure',
+    tagline: 'Live fintech payment platform operations on Ubuntu 22.04 LTS',
     highlights: [
-      'Supported day-to-day operations of a live fintech payment platform running on Ubuntu 22.04 LTS servers.',
-      'Assisted with financial reconciliation and merchant support queries, ensuring transaction logs accurately matched settlement payouts.',
+      'Supported day-to-day operations of a live fintech payment platform running on Ubuntu 22.04 LTS.',
+      'Assisted with financial reconciliation and merchant support queries.',
       'Investigated production issues, assessed operational risk, and reported findings to stakeholders, coordinating with cross-functional teams to keep daily workflows on track.'
     ],
-    skills: ['Ubuntu 22.04 LTS', 'Financial Reconciliation', 'Merchant Support', 'Risk Assessment', 'System Logs', 'Workflow Coordination'],
+    skills: [
+      'Ubuntu 22.04 LTS',
+      'Financial Reconciliation',
+      'Merchant Support',
+      'Operational Risk Assessment',
+      'Production Issue Investigation',
+      'Stakeholder Reporting'
+    ],
     playbook: {
-      monitoringTools: ['Linux Server Syslogs', 'MySQL Replication Status', 'Merchant Settlement Ledgers'],
-      incidentProtocol: 'Merchant query triage, ledger dispute verification, and coordination with payment network providers.',
-      complianceScope: 'Daily 3-way reconciliation between bank gateway response, PaaSPay internal ledger, and merchant batch reports.'
+      monitoringTools: ['Ubuntu 22.04 LTS Server Logs', 'SQL Transaction Validation Queries', 'Merchant Reconciliation Ledgers'],
+      incidentProtocol: 'Production issue investigation, merchant support query resolution, and cross-functional escalation to keep daily workflows on track.',
+      complianceScope: 'Operational risk assessment, financial reconciliation accuracy, and structured stakeholder reporting.'
     }
   },
   {
@@ -67,17 +121,27 @@ export const experienceData: ExperienceItem[] = [
     company: 'Broadway Infosys',
     location: 'Kathmandu, Nepal',
     period: 'Apr 2024 – Jun 2024',
-    tagline: 'Full-stack Java & Enterprise Application Architecture',
+    tagline: 'Spring Boot, Hibernate & Enterprise Java Development',
     highlights: [
-      'Built REST APIs and CRUD operations using Spring Boot and Hibernate with layered architecture (Controller–Service–Repository).',
-      'Applied object-oriented programming (OOP) principles and design patterns across real-world sample projects.',
-      'Used IntelliJ IDEA, Eclipse, and Maven for clean development, dependency management, and build automation.'
+      'Built REST APIs and CRUD operations using Spring Boot and Hibernate.',
+      'Applied layered architecture (Controller–Service–Repository) and OOP principles across sample projects.',
+      'Used IntelliJ IDEA, Eclipse, and Maven for development and build management.'
     ],
-    skills: ['Java', 'Spring Boot', 'Hibernate', 'JPA', 'RESTful APIs', 'Layered Architecture', 'Maven', 'IntelliJ IDEA'],
+    skills: [
+      'Java',
+      'Spring Boot',
+      'Hibernate',
+      'REST APIs',
+      'Layered Architecture',
+      'OOP',
+      'IntelliJ IDEA',
+      'Eclipse',
+      'Maven'
+    ],
     playbook: {
-      monitoringTools: ['Spring Boot Actuator', 'Postman API Testing', 'Maven Build Lifecycle'],
-      incidentProtocol: 'Unit testing with JUnit, controller exception handling with @ControllerAdvice.',
-      complianceScope: 'Stateless REST design, password hashing, and input validation schemas.'
+      monitoringTools: ['IntelliJ IDEA', 'Eclipse', 'Maven Build Management'],
+      incidentProtocol: 'Controller–Service–Repository debugging, CRUD endpoint testing, and build lifecycle verification.',
+      complianceScope: 'Clean OOP design, layered separation of concerns, and structured REST API payloads.'
     }
   }
 ];
@@ -85,9 +149,9 @@ export const experienceData: ExperienceItem[] = [
 export const projectsData: ProjectItem[] = [
   {
     id: 'ripple-paygate',
-    title: 'Microservices-Based Payment System',
-    tagline: 'ripple-paygate · Containerized Fault-Tolerant Payment Architecture',
-    description: 'A robust, containerized microservices platform built for high-throughput, fault-tolerant transaction processing with dynamic service discovery, reactive routing, and automated circuit breaking.',
+    title: 'Microservices-Based Payment System (ripple-paygate)',
+    tagline: 'ripple-paygate · Containerized Microservices & eSewa Sandbox Integration',
+    description: 'Containerized microservices architecture for scalable transaction processing featuring Netflix Eureka service discovery, a reactive Spring Cloud Gateway with JWT validation, Resilience4j circuit breaking, PostgreSQL persistence, and end-to-end eSewa sandbox digital wallet payment verification.',
     technologies: [
       'Java',
       'Spring Boot',
@@ -96,59 +160,66 @@ export const projectsData: ProjectItem[] = [
       'Spring Security (JWT)',
       'Resilience4j',
       'PostgreSQL',
-      'Docker'
+      'Docker',
+      'eSewa Sandbox'
     ],
     highlights: [
-      'Built a containerized microservices architecture for scalable transaction processing, using Eureka for dynamic service discovery and registration.',
-      'Implemented a reactive API Gateway using Spring Cloud Gateway with custom JWT authentication filters, rate limiting, and request validation.',
-      'Added fault tolerance to the payment service using the Resilience4j circuit breaker and retry pattern, preventing cascading failures during upstream outages.',
-      'Designed the complete end-to-end processing pipeline: Client → API Gateway (JWT validation) → Payment Service → PostgreSQL transactional ledger.'
+      'Built a containerized microservices architecture for scalable transaction processing, using Eureka for service discovery and a reactive API Gateway with JWT-based request validation.',
+      'Added fault tolerance to the payment service with the Resilience4j circuit breaker pattern, and designed the end-to-end flow: Client → API Gateway (JWT validation) → Payment Service → PostgreSQL.',
+      'Integrated the payment flow with the eSewa sandbox (one of Nepal\'s leading digital wallets) to process and verify test wallet payments end to end.'
     ],
     metrics: [
-      { label: 'Architecture', value: 'Microservices' },
-      { label: 'Fault Tolerance', value: 'Resilience4j' },
-      { label: 'Discovery', value: 'Eureka' },
-      { label: 'Database', value: 'PostgreSQL ACID' }
+      { label: 'Discovery', value: 'Netflix Eureka' },
+      { label: 'Gateway', value: 'Reactive + JWT' },
+      { label: 'Resilience', value: 'Resilience4j' },
+      { label: 'Wallet Flow', value: 'eSewa Sandbox' }
     ],
     architectureSteps: [
       {
         step: 1,
         title: 'Client Payment Request',
-        description: 'Mobile/Web client initiates payment with idempotency key and signed payload.',
+        description: 'Client initiates a payment request carrying JWT credentials and transaction payload.',
         tech: 'HTTPS / JSON / Bearer JWT',
         badge: 'Ingress'
       },
       {
         step: 2,
         title: 'Reactive API Gateway',
-        description: 'Spring Cloud Gateway validates JWT tokens, enforces rate limits, and routes requests dynamically.',
-        tech: 'Spring Cloud Gateway (WebFlux)',
+        description: 'Spring Cloud Gateway (Reactive) performs JWT-based request validation and routes traffic downstream.',
+        tech: 'Spring Cloud Gateway + JWT',
         badge: 'Edge Router'
       },
       {
         step: 3,
         title: 'Netflix Eureka Registry',
-        description: 'Maintains live heartbeats and provides client-side load balancing across healthy payment instances.',
-        tech: 'Eureka Service Discovery',
-        badge: 'Registry'
+        description: 'Handles dynamic service discovery and registration across containerized microservices.',
+        tech: 'Netflix Eureka',
+        badge: 'Discovery'
       },
       {
         step: 4,
-        title: 'Payment Core Service & Circuit Breaker',
-        description: 'Processes transaction rules. Resilience4j trips to OPEN if failure threshold exceeds 50%, triggering safe fallback.',
+        title: 'Payment Service & Circuit Breaker',
+        description: 'Executes core payment logic protected by the Resilience4j circuit breaker pattern for fault tolerance.',
         tech: 'Spring Boot + Resilience4j',
         badge: 'Core Engine'
       },
       {
         step: 5,
-        title: 'Transactional Database',
-        description: 'Guarantees ACID transaction recording, balance updates, and double-entry ledger persistence.',
-        tech: 'PostgreSQL + Docker Container',
-        badge: 'Persistence'
+        title: 'PostgreSQL Persistence',
+        description: 'Persists payment records and transaction state reliably inside containerized PostgreSQL.',
+        tech: 'PostgreSQL + Docker',
+        badge: 'Database'
+      },
+      {
+        step: 6,
+        title: 'eSewa Sandbox Wallet',
+        description: 'Integrates the payment flow with the eSewa sandbox to process and verify test digital wallet payments end to end.',
+        tech: 'eSewa Sandbox API',
+        badge: 'Wallet E2E'
       }
     ],
     githubUrl: 'https://github.com/susir11',
-    demoNote: 'Containerized with Docker Compose for local zero-dependency orchestration.'
+    demoNote: 'Containerized with Docker and verified end to end with eSewa sandbox test wallet payments.'
   }
 ];
 
@@ -190,65 +261,94 @@ export const rcaCaseStudies: RcaCase[] = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: 'Fintech & Digital Payments',
+    category: 'IT Operations',
     skills: [
-      { name: 'Digital Payment Processing', level: 'Expert', context: 'High-availability corridors, payment gateways, and settlement' },
-      { name: 'Financial Reconciliation', level: 'Expert', context: '3-way ledger balancing (Merchant, Gateway, Partner Bank)' },
-      { name: 'Remittance & Cross-Border Ops', level: 'Advanced', context: 'Licensed money-transfer operations and FX verification' },
-      { name: 'Transaction Limits & Compliance', level: 'Advanced', context: 'Rule enforcement, risk tiering, and AML guidelines' },
-      { name: 'Idempotency & Retry Logic', level: 'Advanced', context: 'Preventing double-charges and duplicate transaction execution' },
-      { name: 'Transaction Failure Analysis (RCA)', level: 'Expert', context: 'End-to-end log diagnostics and defect closing with engineering' }
+      { name: 'Production Support (L1/L2)', level: 'Expert', context: 'Restoring live payment services within SLA across app, API, DB & network' },
+      { name: 'System Monitoring (Grafana)', level: 'Advanced', context: 'Transaction processing telemetry, alerting, and post-release stability' },
+      { name: 'Incident, UAT & Release Support', level: 'Expert', context: 'Incident management, defect tracking, and SLA management' },
+      { name: 'IT Asset & Configuration Records', level: 'Advanced', context: 'Keeping company system records and IT asset details current and accurate' },
+      { name: 'Network & Microsoft 365 Support', level: 'Advanced', context: 'Resolving internal connectivity and Microsoft 365 access issues' }
     ]
   },
   {
-    category: 'IT Operations & Observability',
+    category: 'Fintech & Payments',
     skills: [
-      { name: 'Production Support (L1 / L2)', level: 'Expert', context: 'Live production triage, runbooks, and shift handovers' },
-      { name: 'System Monitoring (Grafana)', level: 'Advanced', context: 'Real-time dashboards, SLA alerts, and TPS monitoring' },
-      { name: 'Incident & SLA Management', level: 'Expert', context: 'Maintaining 99.9% uptime against strict enterprise SLAs' },
-      { name: 'UAT & Release Support', level: 'Advanced', context: 'Defect tracking, post-release stability, and rollback plans' },
-      { name: 'API Log Diagnostics', level: 'Advanced', context: 'Correlating trace IDs across distributed payment microservices' }
+      { name: 'Digital Payment Processing', level: 'Expert', context: 'Live payment rails, eSewa sandbox integration, and settlement flows' },
+      { name: 'Financial Reconciliation', level: 'Expert', context: 'Reconciliation tracking and operational reporting with accounts teams' },
+      { name: 'Remittance & Cross-Border Ops', level: 'Advanced', context: 'Licensed money-transfer operator workflows and partner onboarding' },
+      { name: 'Limits, Compliance & Risk Awareness', level: 'Advanced', context: 'Transaction limit & compliance rule verification and data security' },
+      { name: 'Idempotency, Retries & Failure Analysis', level: 'Expert', context: 'Idempotency & retry logic validation and transaction failure RCA' }
     ]
   },
   {
-    category: 'Architecture & Microservices',
+    category: 'AI & Automation',
     skills: [
-      { name: 'Spring Cloud Gateway (Reactive)', level: 'Advanced', context: 'Non-blocking routing, JWT auth filters, and rate limiting' },
-      { name: 'Service Discovery (Eureka)', level: 'Advanced', context: 'Dynamic registration, health checks, and load balancing' },
-      { name: 'Resilience4j Circuit Breaker', level: 'Advanced', context: 'Fault tolerance, fallback executors, and bulkhead isolation' },
-      { name: 'RESTful API Architecture', level: 'Expert', context: 'Stateless endpoints, standard HTTP verbs, and error payloads' }
+      { name: 'AI-Driven Process Automation', level: 'Advanced', context: 'Identifying manual operational workflows and coordinating engineering rollout' },
+      { name: 'AI/LLM Response Evaluation', level: 'Advanced', context: 'Structured side-by-side (SxS) evaluations across multi-turn prompts' },
+      { name: 'Rubric-Based Quality Assessment', level: 'Expert', context: 'Evaluating accuracy, completeness, instruction adherence, clarity, and safety' }
     ]
   },
   {
-    category: 'Backend & Databases',
+    category: 'APIs & Integration',
     skills: [
-      { name: 'Java & Spring Boot', level: 'Advanced', context: 'Enterprise backend, Dependency Injection, and Spring Data' },
-      { name: 'Hibernate & JPA', level: 'Advanced', context: 'Object-relational mapping, transaction management' },
-      { name: 'PostgreSQL & MySQL', level: 'Advanced', context: 'ACID guarantees, indexing, and transactional data validation' },
-      { name: 'Python', level: 'Intermediate', context: 'Scripting, log parsers, and operational automation' }
+      { name: 'RESTful APIs', level: 'Expert', context: 'Stateless service endpoints, request/response contracts, and validation' },
+      { name: 'Postman & API Testing', level: 'Expert', context: 'API testing & validation across internal and partner endpoints' },
+      { name: 'API Log Analysis', level: 'Advanced', context: 'End-to-end diagnostics across gateway, payment services, and partners' },
+      { name: 'Payment Partner Integration Support', level: 'Advanced', context: 'Onboarding new payment services, vendors, and wallet sandboxes' }
     ]
   },
   {
-    category: 'Tools & Infrastructure',
+    category: 'Microservices & Architecture',
     skills: [
-      { name: 'Ubuntu 22.04 LTS & Linux', level: 'Advanced', context: 'Server operations, service management, and cron jobs' },
-      { name: 'Docker & Containers', level: 'Intermediate', context: 'Containerized deployments and local multi-service orchestration' },
-      { name: 'Postman & API Testing', level: 'Expert', context: 'Automated test collections, webhook simulations, and mocks' },
-      { name: 'Git & GitHub', level: 'Advanced', context: 'Branching, PRs, version control, and collaborative development' },
-      { name: 'Maven & IntelliJ IDEA', level: 'Advanced', context: 'Enterprise build pipelines, dependencies, and debugging' }
+      { name: 'API Gateway (Reactive)', level: 'Advanced', context: 'Spring Cloud Gateway routing and JWT-based request validation' },
+      { name: 'Service Discovery (Eureka)', level: 'Advanced', context: 'Dynamic registration and discovery across payment microservices' },
+      { name: 'Microservices Communication', level: 'Advanced', context: 'Scalable inter-service workflows and containerized orchestration' },
+      { name: 'Resilience4j', level: 'Advanced', context: 'Circuit breaker fault tolerance for resilient payment services' }
+    ]
+  },
+  {
+    category: 'Languages',
+    skills: [
+      { name: 'Java', level: 'Advanced', context: 'Core language for Spring Boot microservices and backend systems' },
+      { name: 'Python', level: 'Intermediate', context: 'Operational automation scripting and data diagnostics' },
+      { name: 'HTML & CSS', level: 'Intermediate', context: 'Web markup, UI/UX enhancement collaboration, and styling' }
+    ]
+  },
+  {
+    category: 'Frameworks',
+    skills: [
+      { name: 'Spring Boot', level: 'Advanced', context: 'Layered Controller–Service–Repository APIs and microservices' },
+      { name: 'Hibernate', level: 'Advanced', context: 'Object-relational mapping and CRUD persistence workflows' },
+      { name: 'JPA', level: 'Advanced', context: 'Entity modeling and repository abstractions for SQL databases' }
+    ]
+  },
+  {
+    category: 'Database',
+    skills: [
+      { name: 'MySQL', level: 'Advanced', context: 'Relational queries, ledger checks, and production data validation' },
+      { name: 'PostgreSQL', level: 'Advanced', context: 'Containerized transactional storage for payment microservices' },
+      { name: 'SQL Queries & Data Validation', level: 'Expert', context: 'Transaction data validation, audit queries, and reconciliation checks' }
+    ]
+  },
+  {
+    category: 'Tools & IDEs',
+    skills: [
+      { name: 'IntelliJ IDEA, Eclipse & STS', level: 'Advanced', context: 'Java development across IntelliJ IDEA, Eclipse, and Spring Tools Suite' },
+      { name: 'Git, GitHub & Maven', level: 'Advanced', context: 'Source control, repository workflows, and Maven build management' },
+      { name: 'Slack, Docker & Ubuntu 22.04 LTS', level: 'Advanced', context: 'Incident collaboration, containerization, and Linux server ops' }
     ]
   }
 ];
 
 export const educationData: EducationItem[] = [
   {
-    degree: 'Bachelor in Computer Application (BCA)',
+    degree: 'Bachelor in Computer Application',
     institution: 'Crimson College of Technology',
     period: '2017 – 2022',
     details: 'Comprehensive study of computer software, systems architecture, data structures & algorithms, database systems, and networking.'
   },
   {
-    degree: 'Science (Computer Science)',
+    degree: 'Science (Computer)',
     institution: 'New Horizon College',
     period: '2015 – 2016',
     details: 'Foundation in physics, mathematics, and introductory computing & logic.'

@@ -14,7 +14,7 @@ export default function App() {
       const saved = localStorage.getItem('theme');
       if (saved) return saved === 'dark';
     }
-    return false; // Default to the bright, polished sky-blue & cobalt dashboard aesthetic requested
+    return false;
   });
 
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
@@ -36,14 +36,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#EDF3FF] dark:bg-[#0B132B] text-slate-900 dark:text-slate-100 transition-colors selection:bg-blue-500/20 selection:text-blue-600">
-      {/* Navigation Top Bar */}
       <Navbar
         darkMode={darkMode}
         onToggleTheme={toggleTheme}
         onOpenResume={() => setIsResumeModalOpen(true)}
       />
 
-      {/* Main Content Sections */}
       <main>
         <Hero onOpenResume={() => setIsResumeModalOpen(true)} />
         <ExperienceSection />
@@ -52,10 +50,8 @@ export default function App() {
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer onOpenResume={() => setIsResumeModalOpen(true)} />
 
-      {/* Embedded Resume PDF Modal */}
       <ResumeModal
         isOpen={isResumeModalOpen}
         onClose={() => setIsResumeModalOpen(false)}

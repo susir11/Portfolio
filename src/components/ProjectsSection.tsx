@@ -1,25 +1,16 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import {
-  Layers,
-  Shield,
-  Server,
-  Database,
-  ArrowRight,
   CheckCircle2,
   AlertCircle,
   ExternalLink,
   Code2,
-  Workflow,
-  Search,
-  Filter
+  Search
 } from 'lucide-react';
 import { projectsData, rcaCaseStudies } from '../data/portfolioData';
 
 export const ProjectsSection: React.FC = () => {
-  // ripple-paygate architecture step selection
   const [selectedArchStep, setSelectedArchStep] = useState<number>(1);
-  // RCA category filter
   const [rcaFilter, setRcaFilter] = useState<'All' | 'Network' | 'Concurrency' | 'Data Precision'>('All');
   const [expandedRcaId, setExpandedRcaId] = useState<string | null>('rca-1');
 
@@ -37,7 +28,7 @@ export const ProjectsSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl mb-10"
           >
@@ -52,7 +43,6 @@ export const ProjectsSection: React.FC = () => {
             </p>
           </motion.div>
 
-          {/* Interactive Architecture Flow Board with Framer Motion */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -60,7 +50,6 @@ export const ProjectsSection: React.FC = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="bg-white dark:bg-slate-900 border border-blue-100/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm shadow-blue-500/5"
           >
-            {/* Top bar with quick technologies list */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-blue-50 dark:border-slate-800">
               <div>
                 <span className="text-xs font-mono font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wide">
@@ -70,7 +59,6 @@ export const ProjectsSection: React.FC = () => {
                   {mainProject.tagline}
                 </h3>
               </div>
-
               <div className="flex items-center gap-2">
                 <a
                   href={mainProject.githubUrl}
@@ -85,15 +73,13 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Architecture Steps Walkthrough Strip */}
             <div className="mt-8">
               <div className="text-xs font-mono font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-3 flex items-center justify-between">
                 <span>Interactive Request Pipeline Walkthrough</span>
                 <span className="text-slate-400 font-normal">Click node to inspect contract</span>
               </div>
 
-              {/* Horizontal Pipeline Steps */}
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                 {mainProject.architectureSteps?.map((step) => {
                   const isSelected = selectedArchStep === step.step;
                   return (
@@ -129,7 +115,6 @@ export const ProjectsSection: React.FC = () => {
                 })}
               </div>
 
-              {/* Step Inspection Card */}
               {mainProject.architectureSteps && (
                 <div className="mt-4 p-5 rounded-2xl bg-[#F6F9FF] dark:bg-slate-950 border border-blue-100/80 dark:border-slate-800">
                   {(() => {
@@ -137,7 +122,7 @@ export const ProjectsSection: React.FC = () => {
                     if (!activeStep) return null;
                     return (
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-2">
                             <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-mono font-bold">
                               {activeStep.step}
@@ -153,6 +138,7 @@ export const ProjectsSection: React.FC = () => {
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                           {activeStep.description}
                         </p>
+
                         <div className="p-3 rounded-lg bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300 space-y-1">
                           {activeStep.step === 1 && (
                             <>
@@ -164,7 +150,7 @@ export const ProjectsSection: React.FC = () => {
                           {activeStep.step === 2 && (
                             <>
                               <div className="text-slate-400">// Spring Cloud Gateway Reactive Filter</div>
-                              <div>GlobalFilter: validates JWT signature & claims with RSA public key</div>
+                              <div>GlobalFilter: validates JWT signature &amp; claims with RSA public key</div>
                               <div>RedisRateLimiter: 100 req/s replenishRate, burstCapacity: 150 req/s</div>
                             </>
                           )}
@@ -189,6 +175,13 @@ export const ProjectsSection: React.FC = () => {
                               <div>Unique index on idempotency_key prevents duplicate debits under race conditions</div>
                             </>
                           )}
+                          {activeStep.step === 6 && (
+                            <>
+                              <div className="text-slate-400">// eSewa Sandbox Digital Wallet Verification</div>
+                              <div>POST https://rc-epay.esewa.com.np/api/epay/main/v2/form</div>
+                              <div>HMAC-SHA256 signed payload &amp; callback verification for end-to-end test wallet settlement</div>
+                            </>
+                          )}
                         </div>
                       </div>
                     );
@@ -197,7 +190,20 @@ export const ProjectsSection: React.FC = () => {
               )}
             </div>
 
-            {/* Tech Stack Chips (Unboxed text with dividers per anti-slop) */}
+            <div className="mt-6 pt-5 border-t border-blue-50 dark:border-slate-800 space-y-2.5">
+              <div className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">
+                Implementation Highlights
+              </div>
+              {mainProject.highlights.map((highlight, idx) => (
+                <div key={idx} className="flex items-start gap-2.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 mt-1.5 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {highlight}
+                  </p>
+                </div>
+              ))}
+            </div>
+
             <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
               <span className="font-semibold text-slate-700 dark:text-slate-300">Stack:</span>
               {mainProject.technologies.map((tech, idx) => (
@@ -215,7 +221,7 @@ export const ProjectsSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl mb-8"
           >
@@ -223,14 +229,13 @@ export const ProjectsSection: React.FC = () => {
               Production Diagnostics · Real Incident Analysis
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight font-display mb-4">
-              Root cause analysis (RCA) & failure forensics.
+              Root cause analysis (RCA) &amp; failure forensics.
             </h2>
             <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               Real-world defect closure alongside software engineering. In digital payments, diagnosing an incident is only half the battle—the ultimate deliverable is structural hardening to ensure it never occurs again.
             </p>
           </motion.div>
 
-          {/* Interactive Filter Tabs (Buttons allowed per §1.A) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -253,7 +258,6 @@ export const ProjectsSection: React.FC = () => {
             ))}
           </motion.div>
 
-          {/* RCA Accordion Cards with Framer Motion Stagger */}
           <div className="space-y-4">
             {filteredRcaCases.map((rca, index) => {
               const isExpanded = expandedRcaId === rca.id;
@@ -308,11 +312,10 @@ export const ProjectsSection: React.FC = () => {
                                 {rca.symptom}
                               </p>
                             </div>
-
                             <div className="p-4 rounded-2xl bg-[#F8FAFF] dark:bg-slate-950/60 border border-blue-100/70 dark:border-slate-800">
                               <div className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 mb-1 flex items-center gap-1.5">
                                 <Search className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-                                Diagnostic Trace & Investigation
+                                Diagnostic Trace &amp; Investigation
                               </div>
                               <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
                                 {rca.investigation}
@@ -329,7 +332,6 @@ export const ProjectsSection: React.FC = () => {
                                 {rca.rootCause}
                               </p>
                             </div>
-
                             <div>
                               <span className="font-mono text-xs font-bold text-blue-800 dark:text-blue-300">
                                 Engineering Resolution:
@@ -338,7 +340,6 @@ export const ProjectsSection: React.FC = () => {
                                 {rca.resolution}
                               </p>
                             </div>
-
                             <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/40">
                               <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
                                 <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
